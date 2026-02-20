@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-dark-900: #0a0a0f;
+  --color-dark-800: #0f0f17;
+  --color-dark-700: #12121a;
+  --color-dark-600: #1a1a2e;
+  --color-dark-500: #22223a;
+  --color-dark-400: #2a2a40;
+  --color-dark-300: #3a3a55;
+
+  --color-accent-purple: #6c63ff;
+  --color-accent-pink: #f857a6;
+  --color-accent-teal: #00d4aa;
+  --color-accent-blue: #4facfe;
+
+  --color-muted: #55556a;
+
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-float: float 12s ease-in-out infinite;
+  --animate-float-delayed: float 12s ease-in-out -4s infinite;
+  --animate-float-slow: float 12s ease-in-out -8s infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+}
+
+@utility gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-purple to-accent-pink;
+}
+
+@utility gradient-teal-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-teal to-accent-purple;
+}
+
+@utility glow-shadow {
+  box-shadow: 0 0 40px rgba(108, 99, 255, 0.15);
+}
+
+@utility card-base {
+  @apply bg-dark-600 border border-dark-400 rounded-2xl transition-all duration-300;
+}
+
+@utility card-hover {
+  @apply hover:-translate-y-1.5 hover:border-accent-purple/30 hover:shadow-lg hover:shadow-accent-purple/10;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+::-webkit-scrollbar-thumb {
+  background: #6c63ff;
+  border-radius: 3px;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #6c63ff #12121a;
+  scroll-behavior: smooth;
+}
+
+/* Intersection Observer transitions applied dynamically by JS in origin */
+.reveal {
+  @apply opacity-0 translate-y-10 transition-all duration-700;
+}
+
+.reveal.visible {
+  @apply opacity-100 translate-y-0;
+}
